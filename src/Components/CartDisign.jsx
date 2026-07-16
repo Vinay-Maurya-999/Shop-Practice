@@ -1,10 +1,8 @@
 import React from "react";
 
-const CartDisign = ({ cartItems }) => {
-  console.log(cartItems.price);
-  const total = cartItems.reduce((sum, item) => {
-    sum + item.price;
-  }, 0);
+const CartDisign = ({ cartItems = [] }) => {
+  const items = Array.isArray(cartItems) ? cartItems : [cartItems].filter(Boolean);
+  const total = items.reduce((sum, item) => sum + Number(item?.price || 0), 0);
 
   return (
     <div className="max-w-7xl mx-auto p-6">
@@ -13,12 +11,12 @@ const CartDisign = ({ cartItems }) => {
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Cart Items */}
         <div className="lg:col-span-2 space-y-5">
-          {cartItems.length === 0 ? (
+          {items.length === 0 ? (
             <div className="bg-white rounded-xl shadow p-10 text-center text-gray-500">
               Your cart is empty 🛒
             </div>
           ) : (
-            cartItems.map((item) => (
+            items.map((item) => (
               <div
                 key={item.id}
                 className="bg-white rounded-xl shadow-md p-5 flex flex-col sm:flex-row gap-5 items-center"
@@ -75,7 +73,7 @@ const CartDisign = ({ cartItems }) => {
 
           <div className="flex justify-between mb-3">
             <span>Items</span>
-            <span>{cartItems.length}</span>
+            <span>{items.length}</span>
           </div>
 
           <div className="flex justify-between mb-3">
